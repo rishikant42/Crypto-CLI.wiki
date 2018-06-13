@@ -6,20 +6,21 @@ Alice want to send a file 'hello.txt' to Bob.
 * A -----file.txt -----> B, It means file is sending form A to B over HTTP
 
 # Method1: 
-
-Alice -----------hello.txt----------------> Bob 
-
+```
+Alice -----------hello.txt-------------> Bob 
+```
 It is completely shit approch. Since file is sending without any encryption, anyone can read(or change) the content of this file in mid of transferring.
 
 # Method2 (symmetric encryption):
 
-Now Alice and Bob understand that, Above approach won't work. They decided to use some secret key 'secret.pem' which will allow then to encrypt and decrypt the files.
-
+Now Alice and Bob understand that, Above approach won't work. They decided to use some secret key 'secret.pem' which will allow them to encrypt and decrypt the files.
+```
 Alice end: encrypt(hello.txt, secret.pem) = cipher.txt
 
 Alice -----------cipher.txt---------------->Bob
 
 Bob end: decrypt(cipher.txt, secret.pem) = hello.txt
+```
 
 * This method seems ok but still Its not completely secure. 
 
@@ -29,37 +30,42 @@ Bob end: decrypt(cipher.txt, secret.pem) = hello.txt
 
 # Method3 (Asymmetric encryption):
 
-Now Alice understand that Bob is cheater, he can share secret-key to other guys. So now they decider to generate two differenent key-pairs for each, this key pairs is know as public-private key pairs.
+Now Alice understand that Bob is cheater, he can share secret-key to other guys. So now they decided to generate a key-pairs for each, this key pairs is know as public-private key pairs.
 
 Both Alice and Bob will share their publickey to whole world.
-
-Alice end: Encrypt(hello.txt, bob-publickey) = cipher.txt
+```
+Alice end: Encrypt(hello.txt, BobPubkey) = cipher.txt
 
 Alice -------------cipher.txt-------------> Bob
 
-Bob end: Decrypt(cipher.txt, bob-pvtkey) = plain.txt
+Bob end: Decrypt(cipher.txt, BobPvtkey) = plain.txt
+```
 
-This method is awesome. Now they can communicate securely without any trust. Really? No.
+This method seems perfect. Now they can communicate securely without any trust. Really? No.
 
 Still there is one problem, Since publickey is open to everyone, one can use Bob's public key to encrypt the file and send it to Bob and claim himself as Alice, this problem is know indentity problem.
 
-Bob is not sure that encrypted file is sent by Alice. This is identity problem. It can solve by digital signature
+Bob is not sure that encrypted file is sent by Alice. This is identity problem. It can be solve by digital signature
 
 # Method4 (Asymmetric encryption + sign):
 
 Now Alice have to sign the file so that Bob can later verify the signature.
 
-Alice End: Encrypt(hello.txt, bob-publickey) = cipher.txt
 
-           Sign(cipher.txt, alice-pvtkey) = signcipher.txt
+```
+Alice End: Encrypt(hello.txt, BobPubkey) = cipher.txt
+
+           Sign(cipher.txt, AlicePvtkey) = signcipher.txt
 
 
 Alice ---------------signcipher.txt---------->Bob
 
-Bob end: SingVerify(signcipher.txt, alice-pubkey) = cipher.txt
 
-         Decrypt(cipher.txt, bob-pubkey) = hello.txt
+Bob end: SingVerify(signcipher.txt, AlicePubkey) = cipher.txt
 
+         Decrypt(cipher.txt, BobPubkey) = hello.txt
+
+```
 That's how Bob and Alice communicate securely. 
 
 ### Note:
